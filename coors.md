@@ -1,4 +1,3 @@
-## coors
 좌표 객체
 
 ## method
