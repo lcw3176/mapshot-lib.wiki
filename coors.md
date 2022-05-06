@@ -1,7 +1,8 @@
+## coors
+좌표 객체
 
-## mapshot.coors.LatLng
-
-### 생성자 (number lat, number lng)
+## method
+### constructor (number lat, number lng)
 - 용도
     - 좌표 클래스를 정의합니다.
 - parameter
