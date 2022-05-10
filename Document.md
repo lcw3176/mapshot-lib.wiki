@@ -77,10 +77,10 @@
 
 
 # mapshot.profile.Naver
-네이버 지도 객체
+네이버 지도 설정 프로파일
 
 ## method
-### setMapType (string type)
+### setMapType ()
 - 용도
     - 네이버 지도의 종류를 결정합니다. 
 - parameter
@@ -92,7 +92,7 @@
     - [네이버 staticMap mapType참고](https://api.ncloud-docs.com/docs/ai-naver-mapsstaticmap-raster)
 - return value
     - 없음
-### setLevel (mapshot.radius.{Number} radius)
+### setLevel ()
 - 용도
     - 지도의 반경을 설정합니다
 - parameter
@@ -103,11 +103,94 @@
 - return value
     - 없음
 
-### setKey(string apiKey)
+### setKey()
 - 용도
     - 네이버 지도 api의 개발 키를 설정합니다.
 - parameter
     - apiKey: 개발 키
+- return value
+    - 없음
+
+# mapshot.maps.NaverTile
+네이버 지도 객체
+
+## method
+### getSE ()
+- 용도
+    - 설정된 반경의 남동쪽 좌표를 가져옵니다
+- parameter
+    - radius: 지도의 반경입니다.
+    - latlng: 지도의 중심점 좌표입니다.
+- return value
+    - type: mapshot.coors.LatLng
+    - value: 해당 반경의 남동쪽 좌표 클래스
+
+### getSW ()
+- 용도
+    - 설정된 반경의 남서쪽 좌표를 가져옵니다
+- parameter
+    - radius: 지도의 반경입니다.
+    - latlng: 지도의 중심점 좌표입니다.
+- return value
+    - type: mapshot.coors.LatLng
+    - value: 해당 반경의 남서쪽 좌표 클래스
+
+### getNE ()
+- 용도
+    - 설정된 반경의 북동쪽 좌표를 가져옵니다
+- parameter
+    - radius: 지도의 반경입니다.
+    - latlng: 지도의 중심점 좌표입니다.
+- return value
+    - type: mapshot.coors.LatLng
+    - value: 해당 반경의 북동쪽 좌표 클래스
+
+### getNW ()
+- 용도
+    - 설정된 반경의 북서쪽 좌표를 가져옵니다
+- parameter
+    - radius: 지도의 반경입니다.
+    - latlng: 지도의 중심점 좌표입니다.
+- return value
+    - type: mapshot.coors.LatLng
+    - value: 해당 반경의 북서쪽 좌표 클래스
+
+### draw ()
+- 용도
+    - 설정된 중심좌표, 반지름에 해당하는 범위의 위성사진을 canvas에 그립니다.
+    - canvas는 onSuccessCallback의 인자로 전달됩니다.
+- parameter
+    - latlng: 중심점의 좌표입니다.
+    - radius: 중심점으로부터 캡쳐해올 반경입니다.
+    - naverProfile: 네이버 staticMap Api 정보가 담긴 클래스입니다.
+    - onSuccessCallback: draw 함수가 끝나면 실행될 콜백함수입니다.
+- return value
+    - type: 콜백함수를 통한 canvas 전달
+    - value: canvas
+
+## event
+### naverTileOnLoadStart ()
+- 용도
+    - canvas에 이미지를 받아오기 전, 총 몇장의 사진을 수집할 예정인지 알려줍니다
+- parameter
+    - 없음
+- return value
+    - type: detail.total (number)
+    - value: 총 수집할 사진 갯수
+
+### naverTileOnProgress ()
+- 용도
+    - 사진이 수집될때 마다 발생하는 이벤트입니다.
+- parameter
+    - 없음
+- return value
+    - 없음
+
+### naverTileOnError ()
+- 용도
+    - 사진 수집에 실패할 때 마다 발생하는 이벤트입니다.
+- parameter
+    - 없음
 - return value
     - 없음
 
