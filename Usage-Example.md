@@ -1,5 +1,5 @@
 ### 공통 클래스
-- mapshot.coors. LatLng
+#### mapshot.coors. LatLng
 ```javascript
 // 좌표 데이터 클래스 생성
 // 1. 생성자로 위,경도 좌표 생성
@@ -14,14 +14,14 @@ latlng.getX(); // 127.0016985
 latlng.getY(); // 37.5642135
 ```
 ### Naver 전용 클래스
-- mapshot.radius.{Number}
+#### mapshot.radius.{Number}
 ```javascript
 var radiusOne = mapshot.radius.One;
 var radiusTwo = mapshot.radius.Two;
 var radiusFive = mapshot.radius.Five;
 var radiusTen = mapshot.radius.Ten;
 ```
-- mapshot.profile.Naver
+#### mapshot.profile.Naver
 ```javascript
 // 반경 1키로 설정
 var radius = mapshot.radius.One;
@@ -32,7 +32,7 @@ naverProfile.setMapType("satellite_base");
 naverProfile.setKey(dev-key);
 ```
 
-- mapshot.maps.NaverTile
+#### mapshot.maps.NaverTile
 ```javascript
 // 지도 관련 기능 클래스
 var tile = new mapshot.maps.NaverTile();
@@ -85,7 +85,7 @@ tile.draw(latlng, radius, naverProfile, function(canvas){
 ```
 
 ### Kakao 전용 클래스
-- mapshot.profile.Kakao
+#### mapshot.profile.Kakao
 ```javascript
 var latlng = new mapshot.coors.LatLng(37.5642135, 127.0016985);
 
@@ -97,7 +97,7 @@ profile.setCenter(latlng);
 profile.setProxyUrl("personalServerUrl");
 ```
 
-- mapshot.maps.KakaoTile
+#### mapshot.maps.KakaoTile
 ```javascript
 var tile = new mapshot.maps.KakaoTile();
 var profile = new mapshot.profile.Kakao();
