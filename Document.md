@@ -255,3 +255,22 @@
     - onSuccess: 성공 시 수행할 콜백 함수
 - return value
     - 없음
+
+
+## event
+### proxyTileOnProgress ()
+- 용도
+    - 이미지 전송이 진행 중일 때 발생합니다
+- parameter
+    - 없음
+- return value
+    - type: detail.percentage(number)
+    - value: 진행 상황, 백분율
+
+### proxyTileOnError()
+- 용도
+    - 이미지 전송 중 에러 발생 시 발생합니다
+- parameter
+    - 없음
+- return value
+    - 없음
