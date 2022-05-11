@@ -194,4 +194,64 @@
 - return value
     - 없음
 
+# mapshot.profile.Proxy
+프록시 서버 지도 설정 프로파일
 
+## method
+### setLevel ()
+- 용도
+    - 지도의 반경을 설정합니다
+- parameter
+    - 서버 세팅에 따름
+- return value
+    - 없음
+
+### setMapType ()
+- 용도
+    - 지도의 종류를 선택합니다
+- parameter
+    - 서버 세팅에 따름
+- return value
+    - 없음
+
+### setCenter ()
+- 용도
+    - 지도의 중심점을 설정합니다
+- parameter
+    - mapshot.radius.One: 1km 반경
+    - mapshot.radius.Two: 2km 반경
+    - mapshot.radius.Five: 5km 반경
+    - mapshot.radius.Ten: 10km 반경
+- return value
+    - 없음
+
+### setProxyUrl ()
+- 용도
+    - 프록시 서버의 url를 설정합니다
+- parameter
+    - 서버 세팅에 따름
+- return value
+    - 없음
+
+### setCompanyType ()
+- 용도
+    - 지도를 가져올 회사를 설정합니다
+- parameter
+    - 서버 세팅에 따름
+- return value
+    - 없음
+
+
+# mapshot.profile.ProxyTile
+프록시 서버 지도 생성 타일
+
+## method
+### requestImage ()
+- 용도
+    - 지도 이미지를 요청합니다
+- parameter
+    - proxyProfile: mapshot.proxy.ProxyProfile
+    - uuid: string 자료형
+    - onSuccess: 성공 시 수행할 콜백 함수
+- return value
+    - 없음
