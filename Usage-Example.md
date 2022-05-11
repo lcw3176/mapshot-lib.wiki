@@ -84,12 +84,12 @@ tile.draw(latlng, radius, naverProfile, function(canvas){
 });
 ```
 
-### Kakao 전용 클래스
-#### mapshot.profile.Kakao
+### Proxy 전용 클래스
+#### mapshot.profile.Proxy
 ```javascript
 var latlng = new mapshot.coors.LatLng(37.5642135, 127.0016985);
 
-var profile = new mapshot.profile.Kakao();
+var profile = new mapshot.profile.Proxy();
 
 profile.setLevel(12);
 profile.setMapType(kakao.maps.MapTypeId.SKYVIEW);
@@ -97,42 +97,21 @@ profile.setCenter(latlng);
 profile.setProxyUrl("personalServerUrl");
 ```
 
-#### mapshot.maps.KakaoTile
+#### mapshot.maps.ProxyTile
 ```javascript
-var tile = new mapshot.maps.KakaoTile();
-var profile = new mapshot.profile.Kakao();
+var tile = new mapshot.maps.ProxyTile();
+var profile = new mapshot.profile.Proxy();
 
-// GET 방식 호출
-tile.wakeUp("personalServerUrl", function(){
-    tile.drawGet(profile, function(blob){
-        // do something...
-    });
-});
-
-
-// POST 방식 호출
-var counter = 0;
-
-function onWait(){
-    counter++;
-
-    if(counter >= 10){
-        console.log("사용자가 많아 대기중입니다...");
-    }
-}
-
-tile.wait("personalServerUrl", "serverAvailable!", 2000, onWait, function(){
-    tile.drawPost(profile, function(blob){
-        // do something...
-    });
+tile.requestImage(profile, "sdfsef-scssdwefds-124sdgsd", function(){
+  // do something....
 });
 
 // 이벤트 사용
-document.body.addEventListener("kakaoTileOnProgress", function(e){
+document.body.addEventListener("proxyTileOnProgress", function(e){
     document.getElementById("progressBar").value = e.detail.percentage;
 });
 
-document.body.addEventListener("kakaoTileOnError", function(){
+document.body.addEventListener("proxyTileOnError", function(){
     alert("에러 발생");
 });
 
