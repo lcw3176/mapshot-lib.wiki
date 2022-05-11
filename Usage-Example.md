@@ -95,6 +95,7 @@ profile.setLevel(12);
 profile.setMapType(kakao.maps.MapTypeId.SKYVIEW);
 profile.setCenter(latlng);
 profile.setProxyUrl("personalServerUrl");
+profile.setCompanyType("kakao");
 ```
 
 #### mapshot.maps.ProxyTile
